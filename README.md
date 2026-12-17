@@ -31,5 +31,5 @@ Sitio estático, sin paso de compilación: cada página se abre directamente en 
 
 ## Contacto
 
-- LinkedIn: https://www.linkedin.com/in/brandon-borrego-irazoqui-abb288237/
+- LinkedIn: https://www.linkedin.com/in/brandonborrego/
 - Correo: brandonjbi13@gmail.com
