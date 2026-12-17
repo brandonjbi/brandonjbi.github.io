@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio web</title>
+<meta name="claude:search" content="Portafolio personal de un desarrollador web con foto de perfil. Muestra tres proyectos navegables (landing de cafetería, gestor de tareas en JavaScript y control de gastos en React), habilidades, enlace al CV y contacto. Diseño en verde profundo con acento lima.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0b1712);--ink:light-dark(#0f2a1f,#e8f3ec);--deep:#0f3d2e;--lime:#c6f432;--muted:light-dark(#4b6458,#9fb8ab);--card:light-dark(#fff,#132a20);--line:light-dark(#dbe5dd,#21412f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";font-size:20px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none}nav ul a:hover{color:var(--lime)}
+.hero{background:var(--deep);color:#fff;padding:40px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{display:block;color:var(--lime)}
+.hero p{font-size:18px;max-width:44ch;color:#cfe3d7}
+.me{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-weight:600}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--lime);flex:none}
+.me small{font-weight:400;color:#cfe3d7}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;background:var(--lime);color:#0f2a1f;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:#fff;border:2px solid #ffffff55}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stage{position:relative;aspect-ratio:1.15}
+.win{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px #000a;background:#fff}
+.win .tb{height:22px;background:#e9efe9;display:flex;gap:5px;align-items:center;padding:0 8px}
+.win .tb i{width:8px;height:8px;border-radius:50%;background:#c9d3cb}
+.w1{width:62%;left:0;top:6%}.w2{width:52%;right:0;top:0}.w3{width:58%;left:22%;bottom:0}
+.win svg{display:block;width:100%;height:auto}
+section{padding:64px 0}
+.lead{color:var(--muted);max-width:60ch;font-size:17px}
+.projects{display:grid;gap:22px;margin-top:28px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.proj .pic{background:var(--c);padding:28px;display:grid;place-items:center}
+.proj .pic svg{width:100%;max-width:380px;border-radius:10px;box-shadow:0 20px 40px -20px #0008}
+.proj .txt{padding:28px;display:flex;flex-direction:column;gap:6px}
+.proj h3{font-size:28px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.proj ul{margin:6px 0 12px;padding-left:18px;color:var(--muted)}
+.proj .btn{align-self:flex-start;background:var(--deep);color:#fff}
+.skills{background:var(--deep);color:#fff}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:24px}
+.sk h3{color:var(--lime);font-size:20px}
+.sk .bar{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.sk .bar b{height:8px;border-radius:4px;background:#ffffff22;position:relative;overflow:hidden}
+.sk .bar b i{position:absolute;inset:0 auto 0 0;background:var(--lime)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.contact dt{color:var(--muted)}
+.contact dd{margin:0;overflow-wrap:anywhere}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media(max-width:820px){.hero .wrap,.proj,.contact{grid-template-columns:1fr}.stage{max-width:520px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Brandon Borrego</b><ul><li><a href="#proyectos">Proyectos</a></li><li><a href="#habilidades">Habilidades</a></li><li><a href="cv.html">CV</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="me"><img src="foto.jpg" alt="Foto de Brandon Julian Borrego Irazoqui" width="72" height="72"><span>Brandon Julian Borrego Irazoqui<br><small>Ing. en Desarrollo de Software</small></span></div>
+    <h1>Desarrollador web <span>Frontend · React · Python</span></h1>
+    <p>Más de 2 años diseñando y construyendo software. Hago sitios y aplicaciones web responsivas, accesibles y fáciles de usar, y me adapto rápido a nuevos equipos y tecnologías.</p>
+    <div class="btns"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn alt" href="cv.html">Ver CV</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="win w2"><div class="tb"><i></i><i></i><i></i></div><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#eef1ff"/><text x="20" y="40" font-family="Inter" font-weight="800" font-size="22" fill="#14163a">Pendientes</text><rect x="20" y="56" width="260" height="8" rx="4" fill="#dfe2f5"/><rect x="20" y="56" width="110" height="8" rx="4" fill="#4f46e5"/><g fill="#fff"><rect x="20" y="76" width="260" height="30" rx="6"/><rect x="20" y="112" width="260" height="30" rx="6"/><rect x="20" y="148" width="260" height="30" rx="6"/></g><g fill="#4f46e5"><rect x="30" y="84" width="14" height="14" rx="3"/></g><g fill="none" stroke="#c9cbe6" stroke-width="2"><rect x="30" y="120" width="14" height="14" rx="3"/><rect x="30" y="156" width="14" height="14" rx="3"/></g><g fill="#9aa0cc"><rect x="54" y="88" width="120" height="6" rx="3"/><rect x="54" y="124" width="150" height="6" rx="3"/><rect x="54" y="160" width="100" height="6" rx="3"/></g></svg></div>
+    <div class="win w1"><div class="tb"><i></i><i></i><i></i></div><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#f6efe6"/><text x="18" y="48" font-family="Georgia" font-weight="900" font-size="22" fill="#2a1a12">Café de Veracruz</text><text x="18" y="72" font-family="Georgia" font-weight="900" font-size="22" fill="#2a1a12">tostado cada semana</text><rect x="18" y="88" width="140" height="6" rx="3" fill="#b9a38f"/><rect x="18" y="100" width="110" height="6" rx="3" fill="#b9a38f"/><rect x="18" y="120" width="86" height="24" rx="12" fill="#5b3220"/><circle cx="236" cy="130" r="50" fill="#2f6b4f" opacity=".2"/><path d="M200 112h70l-7 44a12 12 0 0 1-12 10h-32a12 12 0 0 1-12-10z" fill="#5b3220"/><path d="M270 120c16 0 16 26-2 26" stroke="#5b3220" stroke-width="6" fill="none"/></svg></div>
+    <div class="win w3"><div class="tb"><i></i><i></i><i></i></div><svg viewBox="0 0 300 180"><rect width="300" height="180" fill="#fff8ec"/><text x="18" y="34" font-family="Inter" font-size="11" fill="#6b6354">Gastado este mes</text><text x="18" y="66" font-family="Inter" font-weight="800" font-size="30" fill="#1d1a14">$1,729</text><rect x="18" y="80" width="264" height="10" rx="5" fill="#efe5d2"/><rect x="18" y="80" width="114" height="10" rx="5" fill="#f59e0b"/><g font-family="Inter" font-size="10" fill="#1d1a14"><text x="18" y="114">Comida</text><text x="18" y="134">Casa</text><text x="18" y="154">Transporte</text></g><rect x="80" y="106" width="190" height="10" rx="5" fill="#f59e0b"/><rect x="80" y="126" width="112" height="10" rx="5" fill="#8b5cf6"/><rect x="80" y="146" width="46" height="10" rx="5" fill="#0ea5e9"/></svg></div>
+  </div>
+</div></header>
+
+<section id="proyectos"><div class="wrap">
+  <h2 style="font-size:clamp(32px,4vw,44px)">Proyectos</h2>
+  <p class="lead">Tres proyectos funcionales, cada uno enfocado en una habilidad que piden las vacantes junior: maquetación responsiva, lógica con JavaScript y componentes con React.</p>
+  <div class="projects" id="projects"></div>
+</div></section>
+
+<section class="skills" id="habilidades"><div class="wrap">
+  <h2 style="font-size:clamp(32px,4vw,44px)">Habilidades</h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<section id="contacto"><div class="wrap contact">
+  <div><h2 style="font-size:clamp(32px,4vw,44px)">Hablemos</h2><p class="lead">Disponible para trabajo remoto o presencial en México, tiempo completo, prácticas o proyectos freelance.</p></div>
+  <dl><dt>Correo</dt><dd>brandonjbi13@gmail.com</dd><dt>Teléfono</dt><dd>612 102 0944</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/brandon-borrego-irazoqui-abb288237/">brandon-borrego-irazoqui-abb288237</a></dd><dt>GitHub</dt><dd><a href="https://github.com/brandonjbi">github.com/brandonjbi</a></dd><dt>Ubicación</dt><dd>México</dd></dl>
+</div></section>
+
+<footer><div class="wrap">© 2026 Brandon Julian Borrego Irazoqui</div></footer>
+
+<script>
+{
+const P=[
+ {n:'Raíz Café',u:'proyectos/cafe.html',c:'#e9dccb',t:['HTML','CSS Grid','JavaScript','Responsive'],d:'Landing page para una cafetería de barrio, pensada para móvil primero.',
+  l:['Menú filtrable por categoría generado desde datos','Horario con aviso de “abierto ahora” según la hora real','Formulario de reserva con validación nativa y modo oscuro'],
+  s:'<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#f6efe6"/><rect width="300" height="24" fill="#fff"/><text x="12" y="17" font-family="Georgia" font-weight="700" font-size="12" fill="#2a1a12">Raíz Café</text><g fill="#fffaf3" stroke="#e3d4c2"><rect x="12" y="40" width="134" height="40" rx="8"/><rect x="154" y="40" width="134" height="40" rx="8"/><rect x="12" y="88" width="134" height="40" rx="8"/><rect x="154" y="88" width="134" height="40" rx="8"/></g><g font-family="Georgia" font-size="11" fill="#2a1a12"><text x="22" y="64">Espresso</text><text x="164" y="64">Capuchino</text><text x="22" y="112">Café de olla</text><text x="164" y="112">Concha</text></g><g font-family="Georgia" font-weight="700" font-size="11" fill="#5b3220"><text x="110" y="64">$38</text><text x="252" y="64">$55</text><text x="110" y="112">$48</text><text x="252" y="112">$28</text></g><rect y="140" width="300" height="50" fill="#5b3220"/><text x="12" y="170" font-family="Georgia" font-weight="700" font-size="14" fill="#f6efe6">Visítanos</text></svg>'},
+ {n:'Pendientes',u:'proyectos/tareas.html',c:'#dfe2ff',t:['JavaScript','DOM','localStorage','Accesibilidad'],d:'Gestor de tareas en JavaScript puro, sin frameworks.',
+  l:['Crear, completar, editar con doble clic y borrar tareas','Filtros, prioridad y barra de progreso','Persistencia en localStorage y escape de texto contra XSS'],
+  s:'<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#eef1ff"/><text x="16" y="34" font-family="Inter" font-weight="800" font-size="20" fill="#14163a">Pendientes</text><rect x="16" y="46" width="200" height="26" rx="6" fill="#fff"/><rect x="222" y="46" width="62" height="26" rx="6" fill="#4f46e5"/><text x="234" y="63" font-family="Inter" font-size="10" fill="#fff">Agregar</text><rect x="16" y="82" width="268" height="6" rx="3" fill="#dfe2f5"/><rect x="16" y="82" width="90" height="6" rx="3" fill="#4f46e5"/><g font-family="Inter" font-size="11" fill="#14163a"><rect x="16" y="98" width="268" height="26" rx="5" fill="#fff"/><rect x="24" y="104" width="13" height="13" rx="3" fill="#4f46e5"/><text x="46" y="115" fill="#9aa0cc">Practicar arrays</text><rect x="16" y="130" width="268" height="26" rx="5" fill="#fff"/><rect x="24" y="136" width="13" height="13" rx="3" fill="none" stroke="#c9cbe6"/><text x="46" y="147">Enviar CV a 3 vacantes</text><rect x="16" y="162" width="268" height="26" rx="5" fill="#fff"/><rect x="24" y="168" width="13" height="13" rx="3" fill="none" stroke="#c9cbe6"/><text x="46" y="179">Terminar README</text></g></svg>'},
+ {n:'Mis gastos',u:'proyectos/gastos.html',c:'#fde9c4',t:['React 18','Hooks','Estado','UI de datos'],d:'App de control de gastos mensual hecha con componentes de React.',
+  l:['Estado con useState, cálculos con useMemo y guardado con useEffect','Presupuesto editable con alerta al pasarse','Gráfica de barras por categoría hecha solo con CSS'],
+  s:'<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#fff8ec"/><rect x="12" y="12" width="132" height="166" rx="10" fill="#fff"/><rect x="154" y="12" width="134" height="166" rx="10" fill="#fff"/><text x="22" y="34" font-family="Inter" font-size="9" fill="#6b6354">Gastado este mes</text><text x="22" y="60" font-family="Inter" font-weight="800" font-size="22" fill="#1d1a14">$1,729</text><rect x="22" y="70" width="112" height="7" rx="3" fill="#efe5d2"/><rect x="22" y="70" width="48" height="7" rx="3" fill="#f59e0b"/><rect x="22" y="96" width="100" height="8" rx="4" fill="#f59e0b"/><rect x="22" y="112" width="58" height="8" rx="4" fill="#8b5cf6"/><rect x="22" y="128" width="24" height="8" rx="4" fill="#0ea5e9"/><rect x="22" y="144" width="21" height="8" rx="4" fill="#ec4899"/><g fill="#efe5d2"><rect x="164" y="26" width="114" height="18" rx="4"/><rect x="164" y="50" width="54" height="18" rx="4"/><rect x="224" y="50" width="54" height="18" rx="4"/></g><rect x="164" y="74" width="114" height="18" rx="4" fill="#1d1a14"/><g fill="#d9cdb6"><rect x="164" y="108" width="80" height="6" rx="3"/><rect x="164" y="128" width="64" height="6" rx="3"/><rect x="164" y="148" width="90" height="6" rx="3"/></g></svg>'}];
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj"><div class="pic" style="--c:${p.c}">${p.s}</div><div class="txt"><h3>${p.n}</h3><p style="margin:0">${p.d}</p><div class="chips">${p.t.map(t=>`<span>${t}</span>`).join('')}</div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="${p.u}">Abrir proyecto</a></div></article>`).join('');
+const S=[['Lenguajes y frameworks',[['HTML5',85],['CSS / Flexbox / Grid',80],['JavaScript ES6+',70],['React',55],['Python',65]]],['Herramientas',[['Git y GitHub',70],['VS Code',85],['DevTools',65],['Figma (lectura)',50]]],['Buenas prácticas',[['Diseño responsivo',80],['Accesibilidad',60],['Consumo de APIs',55],['Trabajo en equipo',80]]]];
+document.getElementById('sk').innerHTML=S.map(([h,xs])=>`<div><h3>${h}</h3>${xs.map(([n,v])=>`<div class="bar"><span>${n}</span><b><i style="width:${v}%"></i></b></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>

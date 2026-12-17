@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Brandon Borrego</title>
+<meta name="claude:search" content="Currículum de una página para un desarrollador web junior: perfil, habilidades técnicas, proyectos con logros, formación, idiomas y contacto. Formato sobrio en blanco y negro con acento verde, listo para imprimir o pasar a PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ece9,#0b1712);--paper:light-dark(#fff,#132a20);--ink:light-dark(#111,#e8f3ec);--muted:light-dark(#555,#9fb8ab);--acc:light-dark(#0f3d2e,#c6f432);--line:light-dark(#ddd,#21412f);--blank:light-dark(#fff6c7,#3a3410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:860px;margin:auto;padding:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.top a{color:var(--acc);font-weight:600}
+article{max-width:860px;margin:0 auto 40px;background:var(--paper);padding:clamp(20px,5vw,48px);box-shadow:0 10px 40px -20px #0005}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,5vw,42px);line-height:1.05;margin:0}
+.role{font-size:18px;color:var(--acc);font-weight:600;margin:4px 0 10px}
+.contact{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14px}
+h2{font-family:"Space Grotesk",sans-serif;font-size:17px;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:4px;margin:24px 0 10px}
+h3{font-size:16px;margin:0}
+.job{margin-bottom:14px}
+.job .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.job .meta span{color:var(--muted);font-size:14px}
+ul{margin:6px 0 0;padding-left:18px}
+li{margin:2px 0}
+.skills{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 14px}
+.skills dt{font-weight:600}.skills dd{margin:0}
+.head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.head img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--acc)}
+.head>div{flex:1 1 300px}
+.contact a{color:inherit}
+.blank{background:var(--blank);padding:0 4px;border-radius:3px}
+.tip{max-width:860px;margin:0 auto 40px;padding:0 16px;color:var(--muted);font-size:14px}
+@media(max-width:560px){.skills{grid-template-columns:1fr}.skills dd{margin-bottom:6px}}
+@media print{body{background:#fff;color:#111}.top,.tip{display:none}article{box-shadow:none;margin:0;max-width:none;padding:0}.blank{background:none}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Volver al portafolio</a><span>Lo resaltado en amarillo son datos que debes completar.</span></div>
+<article>
+  <header class="head">
+  <img src="foto.jpg" alt="Foto de Brandon Julian Borrego Irazoqui" width="120" height="120">
+  <div>
+  <h1>Brandon Julian Borrego Irazoqui</h1>
+  <div class="role">Ingeniero en Desarrollo de Software · Desarrollador Web (HTML, CSS, JavaScript, React, Python)</div>
+  <div class="contact"><span class="blank">Tu ciudad</span>, México<span>612 102 0944</span><span>brandonjbi13@gmail.com</span><a href="https://www.linkedin.com/in/brandon-borrego-irazoqui-abb288237/">linkedin.com/in/brandon-borrego-irazoqui-abb288237</a><a href="https://github.com/brandonjbi">github.com/brandonjbi</a><span>Portafolio: <a href="https://brandonjbi.github.io">brandonjbi.github.io</a></span></div>
+  </div>
+  </header>
+
+  <h2>Perfil</h2>
+  <p style="margin:0">Ingeniero en Desarrollo de Software con más de 2 años de experiencia diseñando, desarrollando e implementando soluciones de software. Trabajo con HTML, CSS, JavaScript, React y Python, construyendo interfaces responsivas y accesibles y publicando mi trabajo con Git y GitHub. Cumplo con plazos y presupuestos, disfruto resolver problemas y me adapto rápido a nuevas tecnologías y equipos. Disponible para trabajo remoto o presencial en México.</p>
+
+  <h2>Habilidades técnicas</h2>
+  <dl class="skills">
+    <dt>Lenguajes</dt><dd>HTML5, CSS3 (Flexbox, Grid, variables), JavaScript ES6+, Python</dd>
+    <dt>Frameworks</dt><dd>React 18 (componentes, hooks: useState, useEffect, useMemo)</dd>
+    <dt>Herramientas</dt><dd>Git, GitHub, VS Code, Chrome DevTools, Vercel / Netlify, npm</dd>
+    <dt>Prácticas</dt><dd>Diseño responsivo mobile-first, accesibilidad web básica, consumo de APIs REST, localStorage, modo oscuro</dd>
+  </dl>
+
+  <h2>Experiencia</h2>
+  <div class="job"><div class="meta"><h3><span class="blank">Puesto · Empresa o cliente</span></h3><span class="blank">mes año – mes año</span></div>
+    <ul><li class="blank">Qué construiste o mejoraste, con qué tecnología y qué resultado tuvo (números si los tienes).</li>
+    <li class="blank">Segundo logro concreto.</li></ul></div>
+
+  <h2>Proyectos</h2>
+  <div class="job"><div class="meta"><h3>Mis gastos · App de control de gastos</h3><span>React 18</span></div>
+    <ul><li>Aplicación de una página con estado gestionado por hooks y persistencia en el navegador.</li>
+    <li>Presupuesto mensual editable con alerta visual al excederlo y gráfica por categoría hecha solo con CSS.</li>
+    <li>Formulario controlado con validación y formato de moneda local (MXN).</li></ul></div>
+  <div class="job"><div class="meta"><h3>Pendientes · Gestor de tareas</h3><span>JavaScript, DOM</span></div>
+    <ul><li>CRUD completo de tareas (crear, editar en línea, completar, borrar) sin frameworks.</li>
+    <li>Filtros, prioridades y barra de progreso; datos guardados en localStorage.</li>
+    <li>Escape de texto de usuario para prevenir XSS y controles accesibles con teclado.</li></ul></div>
+  <div class="job"><div class="meta"><h3>Raíz Café · Landing page</h3><span>HTML, CSS, JavaScript</span></div>
+    <ul><li>Sitio responsivo mobile-first con menú filtrable generado a partir de datos.</li>
+    <li>Horario con estado “abierto/cerrado” calculado con la hora actual y formulario de reserva validado.</li></ul></div>
+
+  <h2>Formación</h2>
+  <div class="job"><div class="meta"><h3>Ingeniería en Desarrollo de Software</h3><span class="blank">Institución · año</span></div></div>
+  <div class="job"><div class="meta"><h3 class="blank">Certificación (opcional, p. ej. freeCodeCamp)</h3><span class="blank">Plataforma · año</span></div></div>
+
+  <h2>Idiomas</h2>
+  <p style="margin:0">Español: nativo · Inglés: <span class="blank">tu nivel (p. ej. B1, lectura técnica)</span></p>
+</article>
+<p class="tip">Para tener el PDF: abre esta página en tu navegador, pulsa Ctrl+P y elige “Guardar como PDF”. Las marcas amarillas desaparecen al imprimir, así que complétalas antes. Añade experiencia real (freelance, prácticas, voluntariado) arriba de “Proyectos” cuando la tengas.</p>
+</body>
+</html>

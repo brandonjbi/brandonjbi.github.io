@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendientes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1ff,#10122a);--panel:light-dark(#fff,#1a1d3d);--ink:light-dark(#14163a,#e8eaff);--muted:light-dark(#5c6090,#a3a7d6);--acc:#4f46e5;--hot:#e5484d;--line:light-dark(#dfe2f5,#2c3060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:680px;margin:auto;padding:40px 16px}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 24px}
+.panel{background:var(--panel);border-radius:18px;padding:18px;box-shadow:0 10px 40px -20px #4f46e566}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#texto{flex:1 1 220px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.add{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+li input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--muted);flex:none}
+.tag.alta{background:#e5484d22;color:var(--hot)}
+.del{background:transparent;color:var(--muted);min-width:44px;padding:0}
+.del:hover{color:var(--hot)}
+.empty{color:var(--muted);text-align:center;padding:28px 0}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:12px}
+.foot button{background:transparent;color:var(--muted);text-decoration:underline;min-height:auto;padding:0}
+.note{color:var(--muted);font-size:13px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pendientes</h1>
+  <p class="sub" id="hoy"></p>
+  <div class="panel">
+    <form id="form">
+      <input id="texto" placeholder="¿Qué tienes que hacer?" aria-label="Nueva tarea" required maxlength="120">
+      <select id="prio" aria-label="Prioridad"><option value="normal">Normal</option><option value="alta">Alta</option></select>
+      <button class="add">Agregar</button>
+    </form>
+    <div class="bar">
+      <strong id="cuenta"></strong>
+      <div class="filters" id="filters"><button type="button" data-f="todas">Todas</button><button type="button" data-f="pendientes">Pendientes</button><button type="button" data-f="hechas">Hechas</button></div>
+    </div>
+    <div class="prog"><i id="prog"></i></div>
+    <ul id="list"></ul>
+    <div class="foot"><span>Doble clic en una tarea para editarla</span><button type="button" id="limpiar">Borrar completadas</button></div>
+  </div>
+  <p class="note">Proyecto de portafolio en JavaScript puro: estado en un arreglo, render con map(), guardado en localStorage.</p>
+</main>
+<script>
+{
+const KEY='pendientes-v1';
+let tareas,filtro='todas';
+try{tareas=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!Array.isArray(tareas))tareas=[
+ {id:1,t:'Terminar README del proyecto de gastos',p:'alta',ok:false},
+ {id:2,t:'Practicar 2 ejercicios de arrays',p:'normal',ok:true},
+ {id:3,t:'Enviar CV a 3 vacantes',p:'alta',ok:false}];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(tareas))}catch{}};
+$('hoy').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+function render(){
+  const vis=tareas.filter(x=>filtro==='todas'||(filtro==='hechas')===x.ok);
+  $('list').innerHTML=vis.length?vis.map(x=>`<li data-id="${x.id}" class="${x.ok?'done':''}"><input type="checkbox" ${x.ok?'checked':''} aria-label="Completar"><span>${esc(x.t)}</span>${x.p==='alta'?'<em class="tag alta">Alta</em>':''}<button class="del" aria-label="Borrar">✕</button></li>`).join(''):'<li class="empty">No hay tareas aquí.</li>';
+  const hechas=tareas.filter(x=>x.ok).length;
+  $('cuenta').textContent=`${tareas.length-hechas} pendientes de ${tareas.length}`;
+  $('prog').style.width=tareas.length?hechas/tareas.length*100+'%':'0';
+  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filtro));
+  guardar();
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();const t=$('texto').value.trim();if(!t)return;
+  tareas.unshift({id:Date.now(),t,p:$('prio').value,ok:false});$('texto').value='';render()});
+$('list').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const id=+li.dataset.id;
+  if(e.target.type==='checkbox'){const x=tareas.find(x=>x.id===id);x.ok=!x.ok;render()}
+  if(e.target.classList.contains('del')){tareas=tareas.filter(x=>x.id!==id);render()}});
+$('list').addEventListener('dblclick',e=>{const li=e.target.closest('li[data-id]');if(!li||e.target.tagName!=='SPAN')return;
+  const x=tareas.find(x=>x.id===+li.dataset.id),inp=document.createElement('input');inp.value=x.t;inp.style.flex='1';
+  e.target.replaceWith(inp);inp.focus();const fin=()=>{const v=inp.value.trim();if(v)x.t=v;render()};
+  inp.addEventListener('blur',fin);inp.addEventListener('keydown',k=>{if(k.key==='Enter')inp.blur();if(k.key==='Escape'){inp.value=x.t;inp.blur()}})});
+$('filters').addEventListener('click',e=>{if(e.target.dataset.f){filtro=e.target.dataset.f;render()}});
+$('limpiar').addEventListener('click',()=>{tareas=tareas.filter(x=>!x.ok);render()});
+render();
+}
+</script>
+</body>
+</html>

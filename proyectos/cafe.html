@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raíz Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe6,#1d1410);--ink:light-dark(#2a1a12,#f3e6d8);--brown:light-dark(#5b3220,#e2a477);--leaf:light-dark(#2f6b4f,#7cc8a0);--card:light-dark(#fffaf3,#2a1d17);--line:light-dark(#e3d4c2,#3d2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+nav b{font-family:Fraunces,serif;font-size:22px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{color:var(--leaf)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:48px 0}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:900}
+.hero p{font-size:18px;max-width:46ch}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--brown);color:var(--bg);font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.art{aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+section{padding:56px 0}
+.band{background:var(--brown);color:var(--bg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;justify-content:space-between;gap:12px}
+.item small{display:block;opacity:.75}
+.item strong{font-family:Fraunces,serif;font-size:20px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.hours div{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding:8px 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:500}
+input,textarea,select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.ok{background:var(--leaf);color:#fff;padding:12px;border-radius:10px}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.art{max-width:300px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Raíz Café</b><ul><li><a href="#menu">Menú</a></li><li><a href="#visita">Visítanos</a></li><li><a href="#reserva">Reservar</a></li></ul></div></nav>
+
+<header class="wrap hero">
+  <div>
+    <h1>Café de Veracruz, tostado cada semana</h1>
+    <p>Cafetería de barrio con granos de pequeños productores, pan dulce hecho en casa y mesas para quedarse a trabajar.</p>
+    <div class="btns"><a class="btn" href="#reserva">Reservar mesa</a><a class="btn alt" href="#menu">Ver menú</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 400 400" role="img" aria-label="Taza de café humeante sobre un plato">
+    <circle cx="200" cy="200" r="190" fill="var(--leaf)" opacity=".18"/>
+    <path d="M150 120c-20-30 20-40 0-70M200 120c-20-30 20-40 0-70M250 120c-20-30 20-40 0-70" stroke="var(--brown)" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="200" cy="320" rx="150" ry="26" fill="var(--brown)" opacity=".35"/>
+    <path d="M90 150h220l-22 140a40 40 0 0 1-40 34H152a40 40 0 0 1-40-34z" fill="var(--brown)"/>
+    <path d="M308 175c48 0 48 80-6 80" stroke="var(--brown)" stroke-width="18" fill="none"/>
+    <ellipse cx="200" cy="152" rx="110" ry="16" fill="#3b1f12"/>
+    <path d="M150 210c30 20 70 20 100 0" stroke="var(--bg)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<section id="menu"><div class="wrap">
+  <h2 style="font-size:40px">Menú</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="list"></div>
+</div></section>
+
+<section class="band" id="visita"><div class="wrap cols">
+  <div><h2 style="font-size:36px">Visítanos</h2><p>Calle Ejemplo 123, Col. Centro.<br>A dos cuadras del parque principal.</p><p id="abierto"></p></div>
+  <div class="hours" id="hours"></div>
+</div></section>
+
+<section id="reserva"><div class="wrap cols">
+  <div><h2 style="font-size:36px">Reserva tu mesa</h2><p>Para grupos de hasta 8 personas. Te confirmamos por mensaje en menos de una hora.</p></div>
+  <form id="form">
+    <label>Nombre<input id="nombre" required autocomplete="name"></label>
+    <label>Fecha<input id="fecha" type="date" required></label>
+    <label>Personas<select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <label>Comentarios<textarea id="nota" rows="3"></textarea></label>
+    <button class="btn">Enviar reserva</button>
+    <div id="msg" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">Raíz Café es un negocio ficticio, hecho como proyecto de portafolio con HTML, CSS y JavaScript.</div></footer>
+
+<script>
+{
+const menu={Café:[["Espresso","Doble, de origen Veracruz",38],["Americano","Filtrado o con agua caliente",42],["Capuchino","Leche entera o de avena",55],["Café de olla","Con piloncillo y canela",48]],
+Panadería:[["Concha de vainilla","Horneada cada mañana",28],["Cuernito","Mantequilla, sencillo",32],["Pan de elote","Rebanada",40]],
+Desayunos:[["Chilaquiles","Verdes o rojos, con huevo",115],["Molletes","Frijol, queso y pico de gallo",89],["Avena con fruta","Plátano, fresa y miel",75]]};
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const show=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+list.innerHTML=menu[k].map(([n,d,p])=>`<div class="item"><div><h3 style="font-size:20px">${n}</h3><small>${d}</small></div><strong>$${p}</strong></div>`).join('')};
+tabs.innerHTML=Object.keys(menu).map(k=>`<button type="button">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)});
+show('Café');
+
+const horas=[["Lunes",8,20],["Martes",8,20],["Miércoles",8,20],["Jueves",8,20],["Viernes",8,22],["Sábado",9,22],["Domingo",9,15]];
+document.getElementById('hours').innerHTML=horas.map(([d,a,c])=>`<div><span>${d}</span><span>${a}:00 – ${c}:00</span></div>`).join('');
+const now=new Date(),hoy=horas[(now.getDay()+6)%7],h=now.getHours();
+document.getElementById('abierto').textContent=h>=hoy[1]&&h<hoy[2]?`Abierto ahora, hasta las ${hoy[2]}:00.`:`Cerrado ahora. Hoy abrimos de ${hoy[1]}:00 a ${hoy[2]}:00.`;
+
+const f=document.getElementById('fecha'),d=new Date(),p=n=>String(n).padStart(2,'0');
+f.min=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const n=document.getElementById('nombre').value.trim(),per=document.getElementById('personas').value;
+  document.getElementById('msg').innerHTML='<div class="ok"></div>';
+  document.querySelector('#msg .ok').textContent=`Gracias, ${n}. Reserva de demostración para ${per} el ${f.value}: en un sitio real aquí se enviaría a un servidor.`;
+  e.target.reset()});
+}
+</script>
+</body>
+</html>

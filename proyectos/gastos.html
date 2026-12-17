@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis gastos</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#14110b);--panel:light-dark(#fff,#211c13);--ink:light-dark(#1d1a14,#f6efe1);--muted:light-dark(#6b6354,#b5ab97);--acc:#f59e0b;--line:light-dark(#efe5d2,#3a3224);--neg:#dc2626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:36px 16px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 4px;font-weight:800}
+h2{font-size:20px;margin:0 0 12px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;margin-top:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.big{font-size:clamp(36px,6vw,54px);font-weight:800;line-height:1}
+.meter{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.meter i.over{background:var(--neg)}
+form{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select{font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;padding:0 16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row b{height:14px;border-radius:7px;display:block}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td button{background:transparent;color:var(--muted);min-height:36px;padding:0 8px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Mis gastos</h1><p class="muted">Cargando…</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useMemo}=React;
+const html=htm.bind(React.createElement);
+const CATS={Comida:'#f59e0b',Transporte:'#0ea5e9',Casa:'#8b5cf6',Ocio:'#ec4899',Otros:'#64748b'};
+const KEY='gastos-v1';
+const mx=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+const hoy=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const ejemplo=[{id:1,d:'Súper de la semana',c:'Comida',m:850,f:hoy()},{id:2,d:'Recarga de transporte',c:'Transporte',m:200,f:hoy()},{id:3,d:'Internet',c:'Casa',m:499,f:hoy()},{id:4,d:'Cine',c:'Ocio',m:180,f:hoy()}];
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.items))return v}catch{}return{items:ejemplo,limite:4000}}
+
+function App(){
+  const [st,setSt]=useState(load);
+  const [form,setForm]=useState({d:'',c:'Comida',m:'',f:hoy()});
+  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}},[st]);
+  const total=useMemo(()=>st.items.reduce((s,x)=>s+x.m,0),[st.items]);
+  const porCat=useMemo(()=>Object.keys(CATS).map(c=>[c,st.items.filter(x=>x.c===c).reduce((s,x)=>s+x.m,0)]).sort((a,b)=>b[1]-a[1]),[st.items]);
+  const max=Math.max(1,...porCat.map(x=>x[1]));
+  const pct=Math.min(100,total/st.limite*100);
+  const add=e=>{e.preventDefault();const m=parseFloat(form.m);if(!form.d.trim()||!(m>0))return;
+    setSt(s=>({...s,items:[{id:Date.now(),d:form.d.trim(),c:form.c,m,f:form.f},...s.items]}));setForm({...form,d:'',m:''})};
+  const del=id=>setSt(s=>({...s,items:s.items.filter(x=>x.id!==id)}));
+  const set=k=>e=>setForm({...form,[k]:e.target.value});
+  return html`
+    <div class="top"><div><h1>Mis gastos</h1><p class="muted" style="margin:0">Control mensual por categoría</p></div>
+      <label>Presupuesto del mes<input type="number" min="0" step="100" value=${st.limite} onChange=${e=>setSt({...st,limite:Math.max(0,+e.target.value)})}/></label></div>
+    <div class="grid">
+      <section class="panel">
+        <div class="muted">Gastado este mes</div>
+        <div class="big">${mx(total)}</div>
+        <div class="meter"><i class=${total>st.limite?'over':''} style=${{width:pct+'%'}}></i></div>
+        <div class="muted">${total>st.limite?`Te pasaste por ${mx(total-st.limite)}`:`Te quedan ${mx(st.limite-total)} de ${mx(st.limite)}`}</div>
+        <h2 style=${{marginTop:22}}>Por categoría</h2>
+        ${porCat.map(([c,v])=>html`<div class="row" key=${c}><span>${c}</span><b style=${{width:(v/max*100)+'%',background:CATS[c],minWidth:v?6:0}}></b><span>${mx(v)}</span></div>`)}
+      </section>
+      <section class="panel">
+        <h2>Nuevo gasto</h2>
+        <form onSubmit=${add}>
+          <label class="full">Descripción<input id="desc" value=${form.d} onInput=${set('d')} required placeholder="Ej. Comida con amigos"/></label>
+          <label>Monto (MXN)<input id="monto" type="number" min="1" step="any" value=${form.m} onInput=${set('m')} required/></label>
+          <label>Categoría<select id="cat" value=${form.c} onChange=${set('c')}>${Object.keys(CATS).map(c=>html`<option key=${c}>${c}</option>`)}</select></label>
+          <label class="full">Fecha<input id="fecha" type="date" value=${form.f} onInput=${set('f')}/></label>
+          <button class="full">Agregar gasto</button>
+        </form>
+        <h2 style=${{marginTop:22}}>Movimientos</h2>
+        <table><tbody>
+          ${st.items.map(x=>html`<tr key=${x.id}><td>${x.d}<div class="muted" style=${{fontSize:13}}>${x.c} · ${x.f}</div></td><td class="n">${mx(x.m)}</td><td class="n"><button aria-label="Borrar" onClick=${()=>del(x.id)}>✕</button></td></tr>`)}
+        </tbody></table>
+      </section>
+    </div>
+    <p class="note muted">Proyecto de portafolio con React 18 (hooks: useState, useEffect, useMemo). Datos de ejemplo, guardados en tu navegador.</p>`;
+}
+ReactDOM.createRoot(document.getElementById('app')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>
