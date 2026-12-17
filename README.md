@@ -2,7 +2,7 @@
 
 Ingeniero en Desarrollo de Software. Desarrollador web (HTML, CSS, JavaScript, React, Python).
 
-**Sitio en vivo:** https://brandonjbi.github.io
+**Sitio en vivo:** https://brandonjbi.github.io · **English:** https://brandonjbi.github.io/en/ ([resume](https://brandonjbi.github.io/en/cv.html))
 
 ## Proyectos
 
@@ -20,6 +20,7 @@ También está mi [CV](https://brandonjbi.github.io/cv.html).
 index.html        Portafolio
 cv.html           Currículum (Ctrl+P para guardarlo en PDF)
 foto.jpg
+en/               Versión en inglés (index.html, cv.html)
 proyectos/
   cafe.html
   tareas.html
